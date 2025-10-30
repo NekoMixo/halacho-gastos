@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Halachó - Generador de Documentos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <img src="assets/logo-halacho.png" class="logo">
+    <h1>Generador de Documentos Oficiales</h1>
+    <p>Ayuntamiento de Halachó, Yucatán</p>
+
+    <form id="form">
+      <input type="file" id="xml" accept=".xml" required />
+      <button type="submit">Generar 4 PDFs</button>
+    </form>
+
+    <div id="loading" class="hidden">Procesando XML...</div>
+    <div id="result" class="hidden">
+      <a id="download" href="#" download>Descargar ZIP con 4 PDFs</a>
+    </div>
+    <div id="error" class="hidden"></div>
+  </div>
+
+  <script>
+    document.getElementById('form').onsubmit = async e => {
+      e.preventDefault();
+      const file = document.getElementById('xml').files[0];
+      const formData = new FormData();
+      formData.append('xml', file);
+
+      const loading = document.getElementById('loading');
+      const result = document.getElementById('result');
+      const error = document.getElementById('error');
+      const link = document.getElementById('download');
+
+      loading.classList.remove('hidden');
+      result.classList.add('hidden');
+      error.classList.add('hidden');
+
+      try {
+        const res = await fetch('/generar', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (res.ok) {
+          link.href = data.zip;
+          link.textContent = `Descargar HALACHO_${file.name.replace('.xml', '')}.zip`;
+          result.classList.remove('hidden');
+        } else {
+          error.textContent = data.error;
+          error.classList.remove('hidden');
+        }
+      } catch (e) {
+        error.textContent = 'Error de conexión';
+        error.classList.remove('hidden');
+      } finally {
+        loading.classList.add('hidden');
+      }
+    };
+  </script>
+</body>
+</html>

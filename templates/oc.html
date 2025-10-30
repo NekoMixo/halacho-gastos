@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial; margin: 30px; font-size: 12px; line-height: 1.4; }
+    .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+    .logo { height: 60px; float: left; }
+    .escudo { height: 60px; float: right; }
+    .title { font-weight: bold; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #000; padding: 6px; text-align: center; }
+    th { background: #d0e8ff; }
+    .total { text-align: right; margin-top: 20px; }
+    .firma { margin-top: 40px; display: flex; justify-content: space-between; }
+    .firma div { text-align: center; width: 30%; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="/assets/logo-halacho.png" class="logo">
+    <div class="title">H. AYUNTAMIENTO CONSTITUCIONAL<br>2024-2027<br>HALACHÓ, YUCATÁN, MÉXICO</div>
+    <img src="/assets/escudo.png" class="escudo">
+  </div>
+
+  <h3 style="text-align: center;">ORDEN DE COMPRA</h3>
+  <p style="text-align: right;"><strong>OFICIO No.: OC- {{folio}}</strong></p>
+  <p style="text-align: right;">DEPARTAMENTO: ALUMBRADO PÚBLICO</p>
+
+  <p><strong>FECHA:</strong> {{fecha}}<br>
+  <strong>COMPRADOR:</strong> MUNICIPIO DE HALACHÓ, YUCATÁN<br>
+  <strong>DIRECCIÓN:</strong> CALLE 20 S/N POR 19 Y 21 CENTRO HALACHÓ, YUCATÁN COL. CENTRO CP 97830<br>
+  <strong>TELÉFONO:</strong> (997) 1-41-41-93<br>
+  <strong>CORREO:</strong> halacho20242027@gmail.com</p>
+
+  <p><strong>PROVEEDOR:</strong> {{emisor}}<br>
+  <strong>RFC:</strong> {{rfcEmisor}}</p>
+
+  <table>
+    <tr><th>CANTIDAD</th><th>UNIDAD</th><th>DESCRIPCIÓN</th><th>PRECIO UNITARIO</th><th>IMPORTE</th></tr>
+    <tr><td>{{conceptos.0.cantidad}}</td><td>PIEZA</td><td>FOTOCELDA MULTIVOLTAJE</td><td>{{conceptos.0.precio}}</td><td>{{conceptos.0.importe}}</td></tr>
+    <tr><td>{{conceptos.1.cantidad}}</td><td>PIEZA</td><td>SOQUET CONVERTIDOR</td><td>{{conceptos.1.precio}}</td><td>{{conceptos.1.importe}}</td></tr>
+    <tr><td>{{conceptos.2.cantidad}}</td><td>PIEZA</td><td>CINTA AISLANTE 3M</td><td>{{conceptos.2.precio}}</td><td>{{conceptos.2.importe}}</td></tr>
+  </table>
+
+  <div class="total">
+    <p><strong>SUBTOTAL:</strong> {{subtotal}}</p>
+    <p><strong>DESCUENTO:</strong> -</p>
+    <p><strong>IVA:</strong> {{iva}}</p>
+    <p><strong>TOTAL:</strong> {{total}}</p>
+  </div>
+
+  <p><strong>IMPORTE TOTAL EN LETRAS:</strong><br>{{totalLetras}}</p>
+
+  <div class="firma">
+    <div>
+      <br><br><br>
+      <p><strong>C. MELBA DEL ROSARIO ABRAHAM HOYOS</strong><br>PRESIDENTE MUNICIPAL<br>HALACHÓ, YUCATÁN</p>
+    </div>
+    <div>
+      <br><br><br>
+      <p><strong>C. DAGOBERTO CAAMAL CAN</strong><br>TESORERO MUNICIPAL<br>HALACHÓ, YUCATÁN</p>
+    </div>
+    <div>
+      <br><br><br>
+      <p><strong>MANACES CANUL KU</strong><br>DIRECTOR DE ALUMBRADO PÚBLICO<br>AYUNTAMIENTO DE HALACHÓ</p>
+    </div>
+  </div>
+</body>
+</html>

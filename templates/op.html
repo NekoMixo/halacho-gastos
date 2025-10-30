@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial; margin: 30px; font-size: 12px; line-height: 1.4; }
+    .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+    .logo { height: 60px; float: left; }
+    .escudo { height: 60px; float: right; }
+    .title { font-weight: bold; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #000; padding: 6px; text-align: center; }
+    th { background: #d0e8ff; }
+    .total { text-align: right; margin-top: 20px; }
+    .firma { margin-top: 40px; display: flex; justify-content: space-between; }
+    .firma div { text-align: center; width: 30%; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="/assets/logo-halacho.png" class="logo">
+    <div class="title">H. AYUNTAMIENTO CONSTITUCIONAL<br>2024-2027<br>HALACHÓ, YUCATÁN, MÉXICO</div>
+    <img src="/assets/escudo.png" class="escudo">
+  </div>
+
+  <h3 style="text-align: center;">DEPARTAMENTO DE TESORERÍA<br>ORDEN DE PAGO</h3>
+  <p style="text-align: right;"><strong>OFICIO No.: OP- {{folio}}</strong></p>
+
+  <p><strong>C. MELBA DEL ROSARIO ABRAHAM HOYOS</strong><br>
+  PRESIDENTE MUNICIPAL DE HALACHÓ, YUCATÁN<br>
+  P R E S E N T E:</p>
+
+  <p>POR MEDIO DE LA PRESENTE Y DE LA MANERA MÁS ATENTA, SOLICITO QUE SE AUTORICE LA ORDEN DE PAGO QUE SE DETALLA A CONTINUACIÓN:</p>
+
+  <p><strong>PROVEEDOR:</strong> {{emisor}}<br>
+  <strong>FOLIO FACTURA:</strong> A {{folio}}<br>
+  <strong>FECHA:</strong> {{fecha}}<br>
+  <strong>UUID:</strong> {{uuid}}</p>
+
+  <table>
+    <tr><th>CANTIDAD</th><th>UNIDAD</th><th>DESCRIPCIÓN</th><th>PRECIO UNITARIO</th><th>IMPORTE</th></tr>
+    <tr><td>{{conceptos.0.cantidad}}</td><td>PIEZA</td><td>FOTOCELDA MULTIVOLTAJE</td><td>{{conceptos.0.precio}}</td><td>{{conceptos.0.importe}}</td></tr>
+    <tr><td>{{conceptos.1.cantidad}}</td><td>PIEZA</td><td>SOQUET CONVERTIDOR</td><td>{{conceptos.1.precio}}</td><td>{{conceptos.1.importe}}</td></tr>
+    <tr><td>{{conceptos.2.cantidad}}</td><td>PIEZA</td><td>CINTA AISLANTE 3M</td><td>{{conceptos.2.precio}}</td><td>{{conceptos.2.importe}}</td></tr>
+  </table>
+
+  <div class="total">
+    <p><strong>SUBTOTAL:</strong> {{subtotal}}</p>
+    <p><strong>DESCUENTO:</strong> -</p>
+    <p><strong>IVA:</strong> {{iva}}</p>
+    <p><strong>TOTAL:</strong> {{total}}</p>
+  </div>
+
+  <p><strong>IMPORTE TOTAL EN LETRAS:</strong><br>{{totalLetras}}</p>
+
+  <div class="firma">
+    <div>
+      <br><br><br>
+      <p><strong>C. DAGOBERTO CAAMAL CAN</strong><br>TESORERO MUNICIPAL<br>HALACHÓ, YUCATÁN</p>
+    </div>
+    <div>
+      <br><br><br>
+      <p><strong>C. MELBA DEL ROSARIO ABRAHAM HOYOS</strong><br>PRESIDENTE MUNICIPAL<br>HALACHÓ, YUCATÁN</p>
+    </div>
+  </div>
+</body>
+</html>
